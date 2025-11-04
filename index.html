@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luyện Đọc Tiếng Việt Lớp 2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --c-bg: #F0F9FF;
+        --c-surface: #FFFFFF;
+        --c-surface-container: #F1F5F9; /* Slate 100 */
+        --c-primary: #3B82F6;
+        --c-primary-hover: #2563EB;
+        --c-primary-text: #FFFFFF;
+        --c-primary-bg-light: #EFF6FF; /* Blue 50 */
+        --c-secondary: #FBBF24;
+        --c-accent: #EC4899;
+        --c-accent-bg-light: #FDF2F8; /* Pink 50 */
+        --c-text-header: #1E3A8A;
+        --c-text-body: #334155;
+        --c-text-muted: #64748B;
+        --c-border: #E2E8F0;
+        
+        --c-success-bg: #F0FDF4;
+        --c-success-border: #BBF7D0;
+        --c-success-text-heading: #15803D;
+        --c-success-text-body: #166534;
+        --c-success-score: #22C55E;
+
+        --c-warning-bg: #FFFBEB;
+        --c-warning-border: #FDE68A;
+        --c-warning-text: #854D0E;
+        
+        --c-danger-bg: #FEF2F2;
+        --c-danger-border: #F87171;
+        --c-danger-text: #B91C1C;
+        --c-danger-button: #EF4444;
+
+        --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+        --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.07);
+        --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      }
+
+      html.dark {
+        --c-bg: #0F172A; /* Slate 900 */
+        --c-surface: #1E293B; /* Slate 800 */
+        --c-surface-container: #334155; /* Slate 700 */
+        --c-primary: #60A5FA; /* Blue 400 */
+        --c-primary-hover: #3B82F6;
+        --c-primary-text: #FFFFFF;
+        --c-primary-bg-light: #1E3A8A; /* Blue 800 */
+        --c-secondary: #FBBF24;
+        --c-accent: #F472B6;
+        --c-accent-bg-light: #581C87; /* Purple 900 */
+        --c-text-header: #E2E8F0; /* Slate 200 */
+        --c-text-body: #94A3B8; /* Slate 400 */
+        --c-text-muted: #64748B; /* Slate 500 */
+        --c-border: #334155; /* Slate 700 */
+
+        --c-success-bg: #162529;
+        --c-success-border: #153226;
+        --c-success-text-heading: #6EE7B7;
+        --c-success-text-body: #A7F3D0;
+        --c-success-score: #4ADE80;
+
+        --c-warning-bg: #422006;
+        --c-warning-border: #572e08;
+        --c-warning-text: #FDE047;
+        
+        --c-danger-bg: #450A0A;
+        --c-danger-border: #521313;
+        --c-danger-text: #FCA5A5;
+        --c-danger-button: #F87171;
+
+        --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+        --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+        --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.4);
+      }
+      
+      body {
+        font-family: 'Nunito', sans-serif;
+        background-color: var(--c-bg);
+        color: var(--c-text-body);
+        transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
+      }
+      .animate-fade-in-fast {
+        animation: fadeIn 0.3s ease-out forwards;
+      }
+      .btn-bounce:hover {
+        animation: bounce 0.6s ease;
+      }
+      .animate-pulse-slow {
+        animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      .animate-shake {
+        animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both infinite;
+      }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: .8; }
+      }
+      @keyframes shake {
+        10%, 90% { transform: translate3d(-1px, 0, 0); }
+        20%, 80% { transform: translate3d(2px, 0, 0); }
+        30%, 50%, 70% { transform: translate3d(-3px, 0, 0); }
+        40%, 60% { transform: translate3d(3px, 0, 0); }
+      }
+      .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: var(--c-secondary);
+        opacity: 0;
+        animation: confetti-fall 5s ease-out forwards;
+      }
+      @keyframes confetti-fall {
+        0% {
+          opacity: 1;
+          transform: translateY(-10vh) rotateZ(0deg);
+        }
+        100% {
+          opacity: 0.5;
+          transform: translateY(110vh) rotateZ(720deg);
+        }
+      }
+
+      input::placeholder {
+        color: var(--c-text-muted);
+        opacity: 0.8;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
